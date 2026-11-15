@@ -170,9 +170,13 @@ a.mail{display:inline-block;margin-top:4px;color:#ffb199;font-weight:700;directi
         </div>
       </div>
       <div class="rec" id="recording-2">
-        <h4>הקלטת השיעור</h4>
+        <h4>הקלטת השיעור, חלק 1 מתוך 2</h4>
         <div class="recbox" id="recbox2">
-          <div class="recph"><div><div class="big">🎥</div><b>ההקלטה תתווסף כאן</b>הקישור להקלטת שיעור 2 יעודכן בקרוב.</div></div>
+          <div class="recph"><div><div class="big">🎥</div><b>ההקלטה תתווסף כאן</b>הקישור להקלטת שיעור 2, חלק 1, יעודכן בקרוב.</div></div>
+        </div>
+        <h4 style="margin-top:18px">הקלטת השיעור, חלק 2 מתוך 2</h4>
+        <div class="recbox" id="recbox2b">
+          <div class="recph"><div><div class="big">⏳</div><b>חלק 2 בעיבוד</b>ההקלטה של חלק 2 תעלה לכאן ברגע שהעיבוד יסתיים.</div></div>
         </div>
       </div>
     </article>
@@ -228,7 +232,8 @@ a.mail{display:inline-block;margin-top:4px;color:#ffb199;font-weight:700;directi
 /* הקלטות: מדביקים כאן את הקישור לכל שיעור. נתמכים קישורי YouTube, Vimeo, Google Drive וקישור הטמעה ישיר. */
 var RECORDINGS = {
   "recbox1": "https://youtu.be/8r44mO_CyOk",   // הקלטת שיעור 1 (מפגש ההיכרות)
-  "recbox2": "",   // הקלטת שיעור 2: להדביק כאן את הקישור
+  "recbox2": "https://youtu.be/KOsT08BtNqw",   // הקלטת שיעור 2, חלק 1 מתוך 2
+  "recbox2b": "",  // הקלטת שיעור 2, חלק 2 מתוך 2: להדביק כאן את הקישור
   "recbox3": ""    // הקלטת שיעור 3: להדביק כאן את הקישור
 };
 function toEmbed(u){
