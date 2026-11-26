@@ -1579,11 +1579,13 @@ qq('.anim').forEach(box=>{
  addEventListener('resize',()=>{if(!box.closest('.slide.on')||!lastS)return;clear();if(!fitted)fit();const k=caps.filter(c=>c.classList.contains('show')).length;const S=stateAt(k);render(S);place(S,true);if(!k)cur.classList.remove('on');});
  go(0);});
 })();
-/* ===== pop-up memes: bounce in, stay a moment, then shrink to a badge that reopens them ===== */
+/* ===== pop-up memes: bounce in, stay a moment, then shrink to a badge that reopens them =====
+   2026-11-26: the observer watches the meme's own class; it may only change the class when something is there to change,
+   or it calls itself forever and the page freezes (seen when stepping back past a meme). */
 (function(){
 document.querySelectorAll('.popm').forEach(p=>{let t=null;
  const live=()=>{clearTimeout(t);p.classList.remove('mini');p.classList.add('live');t=setTimeout(()=>{p.classList.remove('live');p.classList.add('mini');},5200);};
- new MutationObserver(()=>{const on=p.classList.contains('show');if(on&&!p.classList.contains('live')&&!p.classList.contains('mini'))live();if(!on){clearTimeout(t);p.classList.remove('live','mini');}}).observe(p,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{const on=p.classList.contains('show');if(on&&!p.classList.contains('live')&&!p.classList.contains('mini'))live();if(!on&&(p.classList.contains('live')||p.classList.contains('mini'))){clearTimeout(t);p.classList.remove('live','mini');}}).observe(p,{attributes:true,attributeFilter:['class']});
  p.addEventListener('click',e=>{e.stopPropagation();if(p.classList.contains('mini'))live();else{clearTimeout(t);p.classList.remove('live');p.classList.add('mini');}});});
 })();
 
