@@ -858,6 +858,24 @@ code.xl{font-family:Rubik,'Segoe UI',Heebo,Arial,sans-serif!important}
 .anat,.anat *{direction:ltr;unicode-bidi:isolate}.anat{font-size:66px;margin:14px 0 8px}.anatl .al{font-size:22px}
 .tbl2.rndtbl td{font-size:24px;padding:10px 14px}.tbl2.rndtbl code.xl{font-size:24px}
 #s-rounddef .card p{font-size:21px}#s-rounddef .card .dn{font-size:24px}
+/* Hebrew Excel for Windows (lesson 3 on) */
+.xl-title.win{height:30px;justify-content:center;padding:0 8px;font-size:14px}
+.xl-title.win .wq{position:absolute;right:8px;top:0;bottom:0;display:flex;align-items:center;gap:10px;opacity:.95;font-weight:500;font-size:12.5px}
+.xl-title.win .was{display:flex;align-items:center;gap:5px}.xl-title.win .tg{display:inline-block;width:26px;height:13px;border-radius:7px;border:1.5px solid #fff;position:relative}
+.xl-title.win .tg:after{content:"";position:absolute;right:2px;top:2px;width:6px;height:6px;border-radius:50%;background:#fff}
+.xl-title.win .wsv{font-size:12px;filter:grayscale(1) brightness(2)}
+.xl-title.win .wsr{position:absolute;left:150px;top:5px;bottom:5px;width:170px;background:#ffffff26;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-weight:400;font-size:12.5px;opacity:.9}
+.xl-title.win .wbt{position:absolute;left:0;top:0;bottom:0;display:flex;direction:ltr}.xl-title.win .wbt i{width:38px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;opacity:.9}
+.xl-xv{flex:none;display:flex;align-items:center;gap:8px;color:#9aa0a6;font-size:14px;padding:0 4px}.xl-xv i{font-style:normal}
+.xl-zoom{color:#666;font-size:13px;margin-inline-start:12px}
+@container (max-width:760px){.xl-title.win .wsr{display:none}}
+@container (max-width:560px){.xl-title.win .was{display:none}}
+.xl-title.win i{position:static;width:auto;height:auto;border-radius:0;background:none;top:auto;left:auto}
+.xl-title.win .wbt i{width:40px;height:30px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.xl-title.win .tg{width:26px!important;height:13px!important;border-radius:7px!important;border:1.5px solid #fff;position:relative!important;display:inline-block}
+.xl-tabs>span{white-space:nowrap}
+@container (max-width:900px){.xl-tabs>span:nth-child(n+9){display:none}}
+@container (max-width:760px){.xl-tabs>span:nth-child(n+7){display:none}}
 </style>
 </head>
 <body>
@@ -1173,11 +1191,11 @@ function mount(host,cfg){
  host.classList.add('xl');
  function gridInner(){return `<thead><tr><th class="xl-c0"></th>${Array.from({length:C},(_,c)=>`<th style="width:${W[c]||84}px">${colName(c)}</th>`).join('')}</tr></thead><tbody>${Array.from({length:R-R0},(_,k)=>k+R0).map(r=>`<tr><th class="xl-rn">${r+1}</th>${Array.from({length:C},(_,c)=>`<td data-a="${addr(r,c)}"></td>`).join('')}</tr>`).join('')}</tbody>`;}
  host.innerHTML=`<div class="xl-tools">${cfg.targets?`<button data-x="check" class="xl-go">✔ בדיקה</button>${cfg.steps?'<button data-x="step" class="xl-st">▶ צעד אחר צעד</button>':''}${cfg.hints?'<button data-x="hint">💡 רמז</button>':''}${cfg.remind?'<button data-x="remind">📐 תזכורת נוסחה</button>':''}${cfg.partial?'<button data-x="part">פתרון חלקי</button>':''}<button data-x="solve">פתרון מלא</button>`:''}<button data-x="reset">איפוס</button></div>
-  <div class="xl-win"><div class="xl-title"><i></i><i></i><i></i><b>${esc(cfg.file||'חוברת1')}.xlsx</b><span>Excel</span></div>
-  <div class="xl-tabs"><span>קובץ</span><span class="on">בית</span><span>הוספה</span><span>נוסחאות</span><span>נתונים</span><span>תצוגה</span><em></em>${cfg.tools===false?'':'<button data-x="formulas" title="הצגת נוסחאות, Show Formulas (Ctrl+&#96;)">הצגת נוסחאות</button>'}</div>${xlRibbon({asum:cfg.asum!==false&&cfg.tools!==false,pct:!!cfg.pct})}
-  <div class="xl-top"><div class="xl-name" title="תיבת השם (Name Box)">A1</div><div class="xl-fx">fx</div><input class="xl-bar" dir="ltr" spellcheck="false" autocomplete="off" title="שורת הנוסחאות (Formula Bar)"></div>
+  <div class="xl-win"><div class="xl-title win"><span class="wq"><span class="was">שמירה אוטומטית <i class="tg"></i></span><span class="wsv">💾</span></span><b>${esc(cfg.file||'חוברת1')} - Excel</b><span class="wsr">🔍 חיפוש</span><span class="wbt"><i>✕</i><i>☐</i><i>─</i></span></div>
+  <div class="xl-tabs"><span>קובץ</span><span class="on">בית</span><span>הוספה</span><span>ציור</span><span>פריסת עמוד</span><span>נוסחאות</span><span>נתונים</span><span>סקירה</span><span>תצוגה</span><span>עזרה</span><em></em>${cfg.tools===false?'':'<button data-x="formulas" title="הצגת נוסחאות, Show Formulas (Ctrl+&#96;)">הצגת נוסחאות</button>'}</div>${xlRibbon({asum:cfg.asum!==false&&cfg.tools!==false,pct:!!cfg.pct})}
+  <div class="xl-top"><div class="xl-name" title="תיבת השם (Name Box)">A1</div><div class="xl-xv"><i>✕</i><i>✓</i></div><div class="xl-fx">fx</div><input class="xl-bar" dir="ltr" spellcheck="false" autocomplete="off" title="שורת הנוסחאות (Formula Bar)"></div>
   <div class="xl-wrap"${cfg.maxh?` style="max-height:${cfg.maxh}px"`:''}><table class="xl-g" tabindex="0">${gridInner()}</table></div>
-  <div class="xl-foot"><span class="xl-msg"></span><span class="xl-mode">מוכן</span><span class="xl-stat"></span><em></em><span class="xl-sht">${esc(cfg.tab||'גיליון1')}</span><span class="xl-plus">+</span></div></div>
+  <div class="xl-foot"><span class="xl-msg"></span><span class="xl-mode">מוכן</span><span class="xl-stat"></span><em></em><span class="xl-sht">${esc(cfg.tab||'גיליון1')}</span><span class="xl-plus">+</span><span class="xl-zoom">100%</span></div></div>
   ${cfg.targets?'<div class="xl-fb"></div>':''}`;
  const g=host.querySelector('.xl-g'),bar=host.querySelector('.xl-bar'),nameB=host.querySelector('.xl-name'),msg=host.querySelector('.xl-msg'),fb=host.querySelector('.xl-fb');
  /* hidden text sink: catches typing from on-screen keyboards and IMEs that send input events without a usable key */
@@ -1549,11 +1567,11 @@ function colorize(t){const R=refs(t);if(!R.length)return esc(t);let h='',p=0;R.f
 qq('.anim').forEach(box=>{
  const C=JSON.parse(box.dataset.cfg),G=C.grid,win=q('.am-win',box),fbx=q('.am-fb',box),cur=q('.am-cur',box),stage=q('.am-stage',box),ring=q('.ring',cur);
  const W=G.widths||[],caps=qq('.am-c',box);
- const build=()=>{win.innerHTML=`${C.tools?'<div class="xl-tools am-tools"><button data-b="check" class="xl-go">✔ בדיקה</button><button data-b="step" class="xl-st">▶ צעד אחר צעד</button><button data-b="hint">💡 רמז</button><button data-b="solve">פתרון מלא</button><button data-b="reset">איפוס</button></div>':''}<div class="xl-win"><div class="xl-title"><i></i><i></i><i></i><b>${esc(C.file)}.xlsx</b><span>Excel</span></div>
- <div class="xl-tabs"><span>קובץ</span><span class="on">בית</span><span>הוספה</span><span>נוסחאות</span><span>נתונים</span><span>תצוגה</span><em></em><button data-b="formulas">הצגת נוסחאות</button></div>${xlRibbon({attr:'data-b',asum:C.asum,pct:C.asum})}
- <div class="xl-top"><div class="xl-name">A1</div><div class="xl-fx">fx</div><div class="xl-bar am-bar" dir="ltr"></div></div>
+ const build=()=>{win.innerHTML=`${C.tools?'<div class="xl-tools am-tools"><button data-b="check" class="xl-go">✔ בדיקה</button><button data-b="step" class="xl-st">▶ צעד אחר צעד</button><button data-b="hint">💡 רמז</button><button data-b="solve">פתרון מלא</button><button data-b="reset">איפוס</button></div>':''}<div class="xl-win"><div class="xl-title win"><span class="wq"><span class="was">שמירה אוטומטית <i class="tg"></i></span><span class="wsv">💾</span></span><b>${esc(C.file)} - Excel</b><span class="wsr">🔍 חיפוש</span><span class="wbt"><i>✕</i><i>☐</i><i>─</i></span></div>
+ <div class="xl-tabs"><span>קובץ</span><span class="on">בית</span><span>הוספה</span><span>ציור</span><span>פריסת עמוד</span><span>נוסחאות</span><span>נתונים</span><span>סקירה</span><span>תצוגה</span><span>עזרה</span><em></em><button data-b="formulas">הצגת נוסחאות</button></div>${xlRibbon({attr:'data-b',asum:C.asum,pct:C.asum})}
+ <div class="xl-top"><div class="xl-name">A1</div><div class="xl-xv"><i>✕</i><i>✓</i></div><div class="xl-fx">fx</div><div class="xl-bar am-bar" dir="ltr"></div></div>
  <div class="xl-wrap"><table class="xl-g"><thead><tr><th class="xl-c0"></th>${Array.from({length:G.cols},(_,c)=>`<th style="width:${W[c]||92}px">${cn(c)}</th>`).join('')}</tr></thead><tbody>${Array.from({length:G.rows},(_,r)=>`<tr><th class="xl-rn">${r+1}</th>${Array.from({length:G.cols},(_,c)=>`<td data-a="${cn(c)}${r+1}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
- <div class="xl-foot"><span class="xl-mode">מוכן</span><span class="xl-stat"></span><em></em><span class="xl-sht">${esc(C.tab)}</span><span class="xl-plus">+</span></div></div>`;};build();
+ <div class="xl-foot"><span class="xl-mode">מוכן</span><span class="xl-stat"></span><em></em><span class="xl-sht">${esc(C.tab)}</span><span class="xl-plus">+</span><span class="xl-zoom">100%</span></div></div>`;};build();
  /* Shay, 2026-11-07: the window uses the whole free area of the slide: more empty rows and columns, as the grid of real Excel goes on */
  let fitted=false;
  function fit(){if(fitted)return;const st=document.getElementById('stage'),sr=st.getBoundingClientRect(),k=sr.width/1280||1;const wrap=q('.xl-wrap',win),tb=q('table',win);if(!wrap||!wrap.clientWidth)return;fitted=true;
