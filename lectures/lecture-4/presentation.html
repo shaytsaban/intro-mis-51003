@@ -956,6 +956,11 @@ code.xl{font-family:Rubik,'Segoe UI',Heebo,Arial,sans-serif!important}
 .qart{display:flex;justify-content:center;margin-top:12px}.qart svg{width:132px;height:132px;animation:flo4 4s ease-in-out infinite}
 .msn{margin-top:8px;background:#fff7e0;border:2px solid #f0c35a;border-radius:12px;padding:9px 14px;font-size:20px}
 @media print{.pd-art,.qart svg{animation:none}}
+/* AutoSum: always in view at the end of the ribbon, and easy to spot */
+.xl-rib{position:relative}.xl-rib .rb-edit{position:absolute;left:0;top:0;bottom:0;background:#f9f9f9;z-index:2;padding-top:3px}
+button.rb-b.xl-asum{height:25px;font-size:13.5px;font-weight:700;border:2px solid #217346;background:#e8f6ee;color:#14532d}button.rb-b.xl-asum b{font-size:18px}
+button.xl-asum.call3{animation:call3 1.1s ease-in-out infinite}@keyframes call3{50%{box-shadow:0 0 0 6px rgba(255,179,0,.55);background:#ffe9a8}}
+.sig3{font:800 1em/1 Rubik,sans-serif;color:#fff;background:#217346;border:0;border-radius:7px;padding:3px 10px;margin:0 3px;cursor:pointer;vertical-align:baseline}.sig3:hover{background:#14532d}
 /* lesson 3: comic pauses */
 .comic3 .cmc3{width:100%;display:block;margin-top:2px;border-radius:26px;box-shadow:0 8px 18px rgba(22,33,58,.14)}.sky3{fill:color-mix(in srgb,var(--at,#fdeed6) 88%,#fff)}.flr3{fill:color-mix(in srgb,var(--ac,#b45f06) 24%,#fff)}
 .rule3{margin-top:12px;background:#fff;border:3px solid var(--ac,#b45f06);border-radius:16px;padding:11px 22px;font-size:23.5px;line-height:1.42}.rule3>b:first-child{color:var(--ac,#b45f06)}
@@ -1532,8 +1537,8 @@ function mount(host,cfg){
   if(x==='hint'&&fb){const i=hintN%cfg.hints.length;hintN++;setFb(`<div class="xl-tip"><b>רמז ${i+1} מתוך ${cfg.hints.length}:</b> ${cfg.hints[i]}</div>`);}
   if(x==='remind'&&fb){setFb(`<div class="xl-tip">${cfg.remind}</div>`);}
   if(x==='part'){cfg.partial.forEach(a=>{S.set(a,cfg.solution[a]);});render();if(fb){const dr=cfg.partial.some(p=>{const P=parseAddr(p);return cfg.targets.some(t=>{const T=parseAddr(t);return T.c===P.c&&T.r>P.r;});});setFb(`<div class="xl-tip">התחלת הפתרון מולאה. ${dr?'המשיכו מכאן: גררו את ידית המילוי, או כתבו לבד בשאר התאים.':'המשיכו לבד בשאר התאים.'}</div>`);}if(cfg.onChange)cfg.onChange();}
-  if(x==='reset'){load();marks={};hintN=0;stepK=0;{const b=host.querySelector('[data-x="step"]');if(b)b.textContent='▶ צעד אחר צעד';}if(fb)setFb('');sel={r:R0,c:0};sel2={...sel};render();if(cfg.onChange)cfg.onChange();}
-  if(x==='solve'){Object.entries(cfg.solution).forEach(([a,v])=>S.set(a,v));Object.assign(S.fmt,cfg.solFmt||{});render();check(true);if(cfg.onChange)cfg.onChange();}
+  if(x==='reset'){if(editing)cancel();load();marks={};hintN=0;stepK=0;{const b=host.querySelector('[data-x="step"]');if(b)b.textContent='▶ צעד אחר צעד';}if(fb)setFb('');sel={r:R0,c:0};sel2={...sel};render();if(cfg.onChange)cfg.onChange();}
+  if(x==='solve'){if(editing)cancel();Object.entries(cfg.solution).forEach(([a,v])=>S.set(a,v));Object.assign(S.fmt,cfg.solFmt||{});render();check(true);if(cfg.onChange)cfg.onChange();}
   if(x==='check')check(false);
   if(x==='step')stepNext();});
  /* AutoSum, as in Excel (Home > Σ, or Alt+=): the nearest run of numbers above the cell, or else beside it (lower columns, to its right on a Hebrew sheet).
@@ -1541,7 +1546,7 @@ function mount(host,cfg){
  const isNum=a=>{const v=S.val[a];return typeof v==='number';};
  function sumRange(r,c){let r1=r-1;if(r1>=0&&isNum(addr(r1,c))){let r0=r1;while(r0-1>=0&&isNum(addr(r0-1,c)))r0--;return addr(r0,c)+':'+addr(r1,c);}
   let c1=c-1;if(c1>=0&&isNum(addr(r,c1))){let c0=c1;while(c0-1>=0&&isNum(addr(r,c0-1)))c0--;return addr(r,c0)+':'+addr(r,c1);}return '';}
- function autoSum(){if(editing)return;S.recalc();const r0=Math.min(sel.r,sel2.r),r1=Math.max(sel.r,sel2.r),c0=Math.min(sel.c,sel2.c),c1=Math.max(sel.c,sel2.c);
+ function autoSum(){if(editing){const v=curInput().value.trim();if(/^=SUM\([^()]+\)$/i.test(v)){commit(1,0);return;}if(v===''||/^=(SUM\(\)?)?$/i.test(v))cancel();else{toastX('הקישו Enter כדי לסיים את התא, ואז Σ');return;}}S.recalc();if(cfg.targets&&sel.r===sel2.r&&sel.c===sel2.c){const h=addr(sel.r,sel.c),full=S.raw[h]!=null&&S.raw[h]!=='';if(full||!sumRange(sel.r,sel.c)||(sel.r>0&&!cfg.targets.includes(h)&&cfg.targets.includes(addr(sel.r-1,sel.c)))){const t=cfg.targets.find(a=>{const q=parseAddr(a);return (S.raw[a]==null||S.raw[a]==='')&&sumRange(q.r,q.c);});if(t){sel=parseAddr(t);sel2={...sel};render();}else if(full){toastX('קודם לוחצים על תא ריק, ואז Σ');return;}}}const r0=Math.min(sel.r,sel2.r),r1=Math.max(sel.r,sel2.r),c0=Math.min(sel.c,sel2.c),c1=Math.max(sel.c,sel2.c);
   if(r0===r1&&c0===c1){const rg=sumRange(sel.r,sel.c);startEdit('=SUM('+rg+')',false);const inp=curInput();if(inp){const p=inp.value.length-1;inp.setSelectionRange(rg?5:p,p);sync();}
    toastX(rg?'Excel מציע את הטווח '+rg+'. בדקו אותו, ו-Enter':'אין מספרים צמודים. סמנו את הטווח, ו-Enter');return;}
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const a=addr(r,c);if(S.raw[a]!=null&&S.raw[a]!=='')continue;const rg=sumRange(r,c);if(rg){S.set(a,'=SUM('+rg+')');S.recalc();}}
@@ -1878,6 +1883,15 @@ $$('.blank4').forEach(b=>{const C=JSON.parse(b.dataset.cfg),host=$('.sheet',b),b
   if(e.target.closest('.rs5')){skipped.clear();open=0;Object.keys(api.sheet.raw).forEach(a=>api.sheet.set(a,''));api.sheet.fmt={};api.sheet.recalc();api.render();say4(fb,'','הגיליון ריק. התחילו משלב 1.');fb.dataset.k='1';paint();}});
  b.__stages=()=>C.stages.map((_,i)=>okS(i));paint();say4(fb,'','הגיליון ריק לגמרי. התחילו משלב 1.');});
 })();
+
+/* the sign Σ inside the instructions of a sheet question is a real button: it presses AutoSum in the sheet beside it */
+(function(){$$('.xlq').forEach(b=>{const btn=$('[data-x="asum"]',b);if(!btn)return;
+ const wrap=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let t;while(t=w.nextNode())if(t.nodeValue.includes('Σ')&&!t.parentElement.closest('button,.xl-win'))L.push(t);
+  L.forEach(t=>{const f=document.createDocumentFragment();t.nodeValue.split('Σ').forEach((p,i)=>{if(i){const x=document.createElement('button');x.type='button';x.className='sig3';x.textContent='Σ';x.title='סכום אוטומטי';f.appendChild(x);}if(p)f.appendChild(document.createTextNode(p));});t.replaceWith(f);});};
+ $$('.qtask,.band',b).forEach(wrap);const fb=$('.xfb',b);if(fb){wrap(fb);new MutationObserver(()=>wrap(fb)).observe(fb,{childList:true,subtree:true});}
+ if($('.sig3',b))btn.classList.add('call3');btn.addEventListener('click',()=>btn.classList.remove('call3'));
+ b.addEventListener('pointerdown',e=>{if(e.target.closest('.sig3'))e.preventDefault();});
+ b.addEventListener('click',e=>{if(e.target.closest('.sig3')){e.stopPropagation();btn.click();}});});})();
 
 })();
 </script>
